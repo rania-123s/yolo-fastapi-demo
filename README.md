@@ -26,6 +26,13 @@ C:\Users\rania\AppData\Local\Programs\Python\Python312\python.exe -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
+### Lancer avec Docker
+
+```powershell
+docker build -t yolo-fastapi-demo .
+docker run --rm -p 8000:8000 yolo-fastapi-demo
+```
+
 Ensuite ouvrir :
 
 - Interface web : http://127.0.0.1:8000
@@ -132,3 +139,27 @@ Modele YOLO Ultralytics
   v
 Detections JSON + image annotee
 ```
+
+## Pourquoi utiliser Docker ?
+
+Docker sert a executer l'application dans un environnement isole et reproductible. L'idee est d'eviter les differences entre le poste de developpement, la machine du jury et un serveur de deploiement.
+
+Dans ce projet, Docker peut etre utile pour :
+
+- installer automatiquement Python et les dependances du projet
+- lancer FastAPI dans le meme environnement a chaque fois
+- eviter les problemes de versions de bibliotheques
+- simplifier le partage du projet avec une seule commande de demarrage
+
+## Comment Docker fonctionne ?
+
+Le fonctionnement est simple :
+
+1. On ecrit un `Dockerfile` qui decrit l'environnement a construire.
+2. Docker cree une image, c'est-a-dire un modele fige de l'application avec ses dependances.
+3. A partir de cette image, Docker lance un container, qui est une instance executee en isolation.
+4. On relie ensuite le container au reste du systeme avec les ports, les volumes et les variables d'environnement.
+
+En pratique, cela veut dire que l'application peut etre lancee de la meme facon sur n'importe quelle machine, sans refaire toute l'installation a la main.
+
+Pour une application comme celle-ci, Docker apporte surtout trois avantages : la portabilite, la reproductibilite et le deploiement plus simple.

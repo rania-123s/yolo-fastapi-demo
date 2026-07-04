@@ -44,6 +44,22 @@ def parse_args() -> argparse.Namespace:
         default="0",
         help="Device pour l'entraînement, par exemple '0' ou 'cpu'",
     )
+    parser.add_argument(
+        "--augment",
+        action="store_true",
+        help="Activer les augmentations d'image lors de l'entraînement",
+    )
+    parser.add_argument(
+        "--cache",
+        action="store_true",
+        help="Activer le caching des images en mémoire pour accélérer l'I/O",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=0,
+        help="Nombre de workers pour le chargement des données (0 = main process)",
+    )
     return parser.parse_args()
 
 
@@ -57,6 +73,9 @@ def main() -> None:
     print(f"  batch : {args.batch}")
     print(f"  nom du run : {args.name}")
     print(f"  device : {args.device}")
+    print(f"  augment : {args.augment}")
+    print(f"  cache   : {args.cache}")
+    print(f"  workers : {args.workers}")
 
     model = YOLO(args.weights)
     model.train(
@@ -64,6 +83,9 @@ def main() -> None:
         epochs=args.epochs,
         imgsz=args.imgsz,
         batch=args.batch,
+        augment=args.augment,
+        cache=args.cache,
+        workers=args.workers,
         name=args.name,
         device=args.device,
     )
